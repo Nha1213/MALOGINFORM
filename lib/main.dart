@@ -4,9 +4,17 @@ import 'package:helloflutter/input_and_button/button_test.dart';
 import 'package:helloflutter/input_and_button/input_test.dart';
 import 'package:helloflutter/screens/home_screen.dart';
 import 'package:helloflutter/homeworkForm/login_form.dart';
-
+import "package:helloflutter/input_and_button/check_input.dart";
+import 'package:helloflutter/screens/home_screen1.dart';
+import 'package:helloflutter/screens/home_screen2.dart';
 void main() {
-  runApp(DevicePreview(builder: (context) => const MyApp()));
+  runApp(
+    DevicePreview(
+      // enabled: KDebugMode,
+      // defaultDevice: device.ios.iPhone16ProMax,
+      builder: (context) => const MyApp()
+    )
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -16,7 +24,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // TODO: implement build
     return MaterialApp(
-      home: LoginForm(),
+      home: HomeScreen2(),
 
       theme: ThemeData(
         fontFamily: 'Poppins',
