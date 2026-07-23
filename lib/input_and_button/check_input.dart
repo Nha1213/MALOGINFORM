@@ -200,6 +200,8 @@ class _CheckInputState extends State<CheckInput> {
 
             SizedBox(height: 50),
 
+
+          // short syntax for checkbox
             RadioGroup<String>(
               onChanged: (value) {
                 setState(() {

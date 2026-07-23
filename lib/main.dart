@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
         primaryColor:  Color.fromARGB(255, 65, 118, 136),
         scaffoldBackgroundColor: const Color.fromARGB(255, 255, 255, 255),
         appBarTheme: AppBarThemeData(backgroundColor:  Color.fromARGB(255, 33, 90, 176)),
-        useMaterial3: false,
+        // useMaterial3: false,
       ),
     );
   }
