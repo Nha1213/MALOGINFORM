@@ -8,34 +8,32 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 180,
       decoration: BoxDecoration(
         border: Border.all(color: Colors.black12),
         borderRadius: BorderRadius.circular(20),
         color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 10,
-            spreadRadius: 2,
-            offset: Offset(0, 4),
-          ),
-        ],
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: Colors.black12,
+        //     blurRadius: 10,
+        //     spreadRadius: 2,
+        //     offset: Offset(0, 4),
+        //   ),
+        // ],
       ),
       padding: const EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
-            ),
+            borderRadius: BorderRadius.circular(20),
             child: Center(
               child: Image.asset(
                 productModel.image,
                 // 'assets/images/1.jpg',
-                // width: 130,
-                height: 130,
+                width: 150,
+                height: 140,
                 fit: BoxFit.cover,
               ),
             ),
@@ -55,6 +53,7 @@ class ProductCard extends StatelessWidget {
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
           ),
           SizedBox(height: 8),
+          
           // button and price text
           Row(
             //make space between button and price
@@ -62,7 +61,7 @@ class ProductCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.max,
             children: [
               Text(
-                '\$ ' + productModel.price.toString(),
+                '\$' + productModel.price.toString(),
                 // '\$4.99',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
