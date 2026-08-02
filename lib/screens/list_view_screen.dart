@@ -45,6 +45,8 @@ class _ListViewScreenState extends State<ListViewScreen> {
   ];
 
   List<String> imagesSlider = ["assets/images/1.jpg", "assets/images/1.jpg"];
+
+  bool isLarge = false;
   // end list products
   @override
   Widget build(BuildContext context) {
@@ -52,10 +54,31 @@ class _ListViewScreenState extends State<ListViewScreen> {
       // appBar: AppBar(backgroundColor: Colors.amber),
       body: ListView(
         scrollDirection: Axis.vertical,
-        shrinkWrap: true,
-        primary: true,
         padding: EdgeInsets.all(10),
         children: [
+
+          SizedBox(
+            height:100,
+          ),
+          Center(
+            child: AnimatedContainer(
+              width: isLarge ? 200 : 100,
+              height: isLarge ? 200 : 100,
+              duration: Duration(milliseconds: 500),
+              curve: Curves.linear,
+              color: Colors.amber,
+            )
+          ),
+
+          ElevatedButton(
+            onPressed: () {
+              setState(() {
+                isLarge = !isLarge;
+              });
+            },
+            child: Text("Click To Resize"),
+          ),
+
           CupertinoSearchTextField(
             padding: EdgeInsets.all(16),
             // backgroundColor: Colors.white,
@@ -65,6 +88,10 @@ class _ListViewScreenState extends State<ListViewScreen> {
             ),
             placeholder: "Search",
             prefixIcon: Icon(CupertinoIcons.search),
+          ),
+
+          SizedBox(
+            height: 20,
           ),
 
           CarouselSlider(
