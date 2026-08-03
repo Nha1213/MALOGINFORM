@@ -1,9 +1,9 @@
-class MenuItem {
+class MenuItemModel {
   final String label;
   final String icon;
 
 
-  MenuItem({
+  MenuItemModel({
     required this.label,
     required this.icon,
   });

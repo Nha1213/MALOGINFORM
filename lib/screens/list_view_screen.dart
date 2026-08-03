@@ -1,10 +1,13 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:helloflutter/helper/product.card.dart';
 import 'package:helloflutter/models/product_model.dart';
-import 'package:helloflutter/models/menu_item.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:helloflutter/models/menu_item_model.dart';
+import 'package:helloflutter/models/groceries_model.dart';
+import 'package:helloflutter/helper/grocery_card.dart';
 
 class ListViewScreen extends StatefulWidget {
   const ListViewScreen({super.key});
@@ -18,42 +21,113 @@ class _ListViewScreenState extends State<ListViewScreen> {
   List<ProductModel> products = [
     ProductModel(
       id: 1,
-      name: "Asus ROG",
-      description: "Asus ROG is very good",
+      name: "Organic Bananas",
+      description: "7pcs, Price",
       price: 3.99,
-      image: "assets/images/1.jpg",
+      image: "assets/images/Exclusive/one.png",
     ),
     ProductModel(
       id: 2,
-      name: "Asus G12",
-      description: "Asus ROG is very good",
+      name: "Red Apple",
+      description: "1kg, Price",
       price: 4.99,
-      image: "assets/images/1.jpg",
+      image: "assets/images/Exclusive/two.png",
     ),
     ProductModel(
       id: 1,
-      name: "Asus ROG",
-      description: "Asus ROG is very good",
-      price: 4.99,
-      image: "assets/images/1.jpg",
+      name: "Organic Bananas",
+      description: "7pcs, Price",
+      price: 3.99,
+      image: "assets/images/Exclusive/one.png",
     ),
     ProductModel(
       id: 2,
-      name: "Asus G12",
-      description: "Asus ROG is very good",
-      price: 2.99,
-      image: "assets/images/1.jpg",
+      name: "Red Apple",
+      description: "1kg, Price",
+      price: 4.99,
+      image: "assets/images/Exclusive/two.png",
     ),
   ];
 
-  List<String> imagesSlider = ["assets/images/1.jpg", "assets/images/1.jpg"];
+  List<ProductModel> bestSeller = [
+    ProductModel(
+      id: 1,
+      name: "Red Pepper",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/best/one.png",
+    ),
+    ProductModel(
+      id: 1,
+      name: "Tomato",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/best/two.png",
+    ),
+    ProductModel(
+      id: 1,
+      name: "Red Pepper",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/best/one.png",
+    ),
+    ProductModel(
+      id: 1,
+      name: "Tomato",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/best/two.png",
+    ),
+  ];
 
-  final List<MenuItem> menuItems = [
-    MenuItem(label: "Shop", icon: "assets/icons/Shop.svg"),
-    MenuItem(label: "Explore", icon: "assets/icons/Explore.svg"),
-    MenuItem(label: "Cart", icon: "assets/icons/Cart.svg"),
-    MenuItem(label: "Search", icon: "assets/icons/Search.svg"),
-    MenuItem(label: "Profile", icon: "assets/icons/Account.svg"),
+  List<ProductModel> meat = [
+    ProductModel(
+      id: 1,
+      name: "Beef",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/meat/one.png",
+    ),
+    ProductModel(
+      id: 2,
+      name: "Chicken",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/meat/two.png",
+    ),
+    ProductModel(
+      id: 1,
+      name: "Beef",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/meat/one.png",
+    ),
+    ProductModel(
+      id: 2,
+      name: "Chicken",
+      description: "1kg, price",
+      price: 2.99,
+      image: "assets/images/meat/two.png",
+    ),
+  ];
+
+  List<String> imagesSlider = ["assets/images/B1.png", "assets/images/B1.png"];
+
+  List<Groceries> imageGroceries = [
+    Groceries(
+      id: 1,
+      name: "Pulses",
+      image: "assets/images/groceries/pulese.png",
+    ),
+    Groceries(id: 2, name: "Rices", image: "assets/images/groceries/rice.png"),
+  ];
+
+  final List<MenuItemModel> menuItems = [
+    MenuItemModel(label: "Shop", icon: "assets/icons/Shop.svg"),
+    MenuItemModel(label: "Explore", icon: "assets/icons/Favorite.svg"),
+    MenuItemModel(label: "Cart", icon: "assets/icons/Cart.svg"),
+    MenuItemModel(label: "Search", icon: "assets/icons/Search.svg"),
+    MenuItemModel(label: "Profile", icon: "assets/icons/Account.svg"),
   ];
 
   bool isLarge = false;
@@ -139,32 +213,41 @@ class _ListViewScreenState extends State<ListViewScreen> {
               ),
             ],
           ),
+
+          // product card1
+          SizedBox(height: 20),
+          productCardExclusive(),
           SizedBox(height: 20),
 
-          // product card
-          SizedBox(
-            height: 280,
-            // width: 120,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              children: products
-                  .map(
-                    (pro) => Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: ProductCard(productModel: pro),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
-
-          SizedBox(height: 20),
           // text bar
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Exclusive Offer",
+                "Best Selling",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              ),
+              // Spacer(),
+              TextButton(
+                onPressed: () {},
+                child: Text(
+                  "See All",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                ),
+              ),
+            ],
+          ),
+          // product card2
+          SizedBox(height: 20),
+          productCardBast(),
+          SizedBox(height: 20),
+
+          // text groceries
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Groceries",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               // Spacer(),
@@ -178,39 +261,102 @@ class _ListViewScreenState extends State<ListViewScreen> {
             ],
           ),
           SizedBox(height: 20),
+          // groceries card
+          productCardGroceries(),
 
-          // product card
-          SizedBox(
-            height: 280,
-            // width: 120,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              children: products
-                  .map(
-                    (pro) => Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: ProductCard(productModel: pro),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
+          // product card3
+          SizedBox(height: 20),
+          productCardMeat(),
+          SizedBox(height: 20),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
         selectedItemColor: Colors.green,
         unselectedItemColor: Colors.grey,
-        // showSelectedLabels: true,
-        showUnselectedLabels: true,
+        showSelectedLabels: true,
+        // showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
         items: [
           for (var item in menuItems)
             BottomNavigationBarItem(
-              icon: SvgPicture.asset(item.icon),
+              // icon: Svg(item.icon),
               label: item.label,
+              icon: SvgPicture.asset(item.icon),
             ),
         ],
+      ),
+    );
+  }
+
+  SizedBox productCardExclusive() {
+    return SizedBox(
+      height: 220,
+      // width: 120,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: products
+            .map(
+              (pro) => Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: ProductCard(productModel: pro),
+              ),
+            )
+            .toList(),
+      ),
+    );
+  }
+
+  SizedBox productCardBast() {
+    return SizedBox(
+      height: 220,
+      // width: 120,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: bestSeller
+            .map(
+              (pro) => Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: ProductCard(productModel: pro),
+              ),
+            )
+            .toList(),
+      ),
+    );
+  }
+
+  SizedBox productCardGroceries() {
+    return SizedBox(
+      height: 120,
+      width: 150,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: imageGroceries
+            .map(
+              (grocer) => Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: GroceryCard(groceries: grocer),
+              ),
+            )
+            .toList(),
+      ),
+    );
+  }
+
+  SizedBox productCardMeat() {
+    return SizedBox(
+      height: 220,
+      // width: 120,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: meat
+            .map(
+              (pro) => Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: ProductCard(productModel: pro),
+              ),
+            )
+            .toList(),
       ),
     );
   }
@@ -224,7 +370,7 @@ class _ListViewScreenState extends State<ListViewScreen> {
         children: [
           for (int index = 0; index < imagesSlider.length; index++)
             AnimatedContainer(
-              duration: Duration(milliseconds: 300),
+              duration: Duration(milliseconds: 500),
               width: currentIndex == index ? 16 : 8,
               height: 8,
               // margin: EdgeInsets.symmetric(horizontal: 5, vertical: 10),

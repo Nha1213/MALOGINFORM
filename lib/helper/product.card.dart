@@ -32,8 +32,8 @@ class ProductCard extends StatelessWidget {
               child: Image.asset(
                 productModel.image,
                 // 'assets/images/1.jpg',
-                width: 150,
-                height: 140,
+                width: 100,
+                height: 80,
                 fit: BoxFit.cover,
               ),
             ),
