@@ -8,6 +8,8 @@ import "package:helloflutter/input_and_button/check_input.dart";
 import 'package:helloflutter/screens/home_screen1.dart';
 import 'package:helloflutter/screens/home_screen2.dart';
 import 'package:helloflutter/screens/list_view_screen.dart';
+import 'package:helloflutter/screens/gesture_detector_view.dart'; 
+import 'package:helloflutter/screens/splash_screen.dart';
 void main() {
   runApp(
     DevicePreview(
@@ -25,7 +27,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // TODO: implement build
     return MaterialApp(
-      home: ListViewScreen(),
+      home: SplashScreen(),
 
       theme: ThemeData(
         fontFamily: 'Poppins',

@@ -138,6 +138,7 @@ class _ListViewScreenState extends State<ListViewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       // appBar: AppBar(backgroundColor: Colors.amber),
+      appBar: AppBar(),
       body: ListView(
         scrollDirection: Axis.vertical,
         padding: EdgeInsets.all(10),

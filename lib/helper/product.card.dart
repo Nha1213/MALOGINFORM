@@ -53,7 +53,7 @@ class ProductCard extends StatelessWidget {
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
           ),
           SizedBox(height: 8),
-          
+
           // button and price text
           Row(
             //make space between button and price
