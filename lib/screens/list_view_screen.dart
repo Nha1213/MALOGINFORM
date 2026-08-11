@@ -8,6 +8,8 @@ import 'package:helloflutter/models/product_model.dart';
 import 'package:helloflutter/models/menu_item_model.dart';
 import 'package:helloflutter/models/groceries_model.dart';
 import 'package:helloflutter/helper/grocery_card.dart';
+import 'package:helloflutter/helper/product_detail.dart';
+import 'package:lottie/lottie.dart';
 
 class ListViewScreen extends StatefulWidget {
   const ListViewScreen({super.key});
@@ -300,7 +302,35 @@ class _ListViewScreenState extends State<ListViewScreen> {
             .map(
               (pro) => Padding(
                 padding: const EdgeInsets.only(right: 10),
-                child: ProductCard(productModel: pro),
+                child: ProductCard(
+                  productModel: pro,
+                  onPressed: () async {
+                    final result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            ProductDetail(productDetailModel: pro),
+                      ),
+                    );
+                    if (result != null) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text("Error"),
+                            Lottie.asset(
+                              "assets/lottie/success.json",
+                              height: 100,
+                              width: 100,
+                            ),
+                            Text(result),
+                          ],
+                        ),
+                      );
+                    }
+                  },
+                ),
               ),
             )
             .toList(),

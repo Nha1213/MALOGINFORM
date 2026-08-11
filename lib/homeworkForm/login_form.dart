@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:helloflutter/screens/list_view_screen.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -148,6 +149,13 @@ class _LoginFormState extends State<LoginForm> {
                         child: ElevatedButton.icon(
                           onPressed: () {
                             _emailNode.requestFocus();
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ListViewScreen(),
+                              ),
+                              (route) => false,
+                            );
                           },
                           icon: Icon(Icons.login),
                           label: Text(

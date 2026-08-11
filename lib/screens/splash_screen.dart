@@ -28,8 +28,13 @@ class _SplashScreenState extends State<SplashScreen> {
       _isExpanded = true;
     });
     await Future.delayed(Duration(seconds: 2));
-    if(!mounted) return;
-    Navigator.push(context, MaterialPageRoute(builder: (context) => LoginForm(),));
+    if (!mounted) return;
+    // Navigator.push(context, MaterialPageRoute(builder: (context) => LoginForm(),));
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => LoginForm()),
+      (route) => false,
+    );
   }
 
   @override
