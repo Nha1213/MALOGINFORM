@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:helloflutter/models/user.dart';
 import 'package:helloflutter/screens/list_view_screen.dart';
+import 'package:lottie/lottie.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -22,12 +25,82 @@ class _LoginFormState extends State<LoginForm> {
     });
   }
 
+  Future<void> saveCredential(User user) async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    await preferences.setString("token", user.token ?? "");
+  }
+
+  void signIn() async {
+    final email = "Vathana@gmail.com";
+    final password = "123456";
+    if (_emailController.text == email &&
+        _passwordController.text == password) {
+      await saveCredential(User(token: "123asdafdasfsafasfdsafsadgdsafafssfaasfas6"));
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        builder: (context) => Dialog(
+          child: Padding(
+            padding: const EdgeInsets.all(30),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text("Login Successfully!"),
+                Lottie.asset(
+                  "assets/lottie/success.json",
+                  height: 100,
+                  width: 100,
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => ListViewScreen()),
+                      (route) => false,
+                    );
+                  },
+                  child: Text("Done"),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    } else {
+      showDialog(
+        context: context,
+        builder: (context) => Dialog(
+          child: Padding(
+            padding: const EdgeInsets.all(30),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text("Login Failed!"),
+                Lottie.asset(
+                  "assets/lottie/error.json",
+                  height: 100,
+                  width: 100,
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text("Try Again"),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => {
         //unfocus on keyboard when tap on screen
-        FocusScope.of(context).requestFocus(FocusNode())
+        FocusScope.of(context).requestFocus(FocusNode()),
       },
       child: Scaffold(
         appBar: AppBar(),
@@ -40,13 +113,13 @@ class _LoginFormState extends State<LoginForm> {
             padding: const EdgeInsets.all(25),
             child: Column(
               children: [
-                  SizedBox(height: 10),
-      
-                  Icon(Icons.lock_outline, size: 90, color: Colors.white),
-      
-                  SizedBox(height: 10),
-      
-                  Text(
+                SizedBox(height: 10),
+
+                Icon(Icons.lock_outline, size: 90, color: Colors.white),
+
+                SizedBox(height: 10),
+
+                Text(
                   "Welcome Back!",
                   style: TextStyle(
                     fontSize: 32,
@@ -54,16 +127,16 @@ class _LoginFormState extends State<LoginForm> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-      
-                  SizedBox(height: 10),
-      
-                  Text(
+
+                SizedBox(height: 10),
+
+                Text(
                   "Sign in to continue",
                   style: TextStyle(color: Colors.white70, fontSize: 16),
                 ),
-      
-                  SizedBox(height: 20),
-      
+
+                SizedBox(height: 20),
+
                 Container(
                   padding: const EdgeInsets.all(25),
                   decoration: BoxDecoration(
@@ -87,7 +160,10 @@ class _LoginFormState extends State<LoginForm> {
                         // autofocus: true,
                         decoration: InputDecoration(
                           hintText: "Email",
-                          prefixIcon: const Icon(Icons.email, color: Colors.grey),
+                          prefixIcon: const Icon(
+                            Icons.email,
+                            color: Colors.grey,
+                          ),
                           filled: true,
                           fillColor: Color.fromARGB(255, 224, 224, 224),
                           border: OutlineInputBorder(
@@ -101,15 +177,19 @@ class _LoginFormState extends State<LoginForm> {
                           ),
                         ),
                       ),
-      
+
                       SizedBox(height: 20),
                       // TextField Password
                       TextField(
                         controller: _passwordController,
                         obscureText: _obscureText,
+                        keyboardType: TextInputType.visiblePassword,
                         decoration: InputDecoration(
                           hintText: "Password",
-                          prefixIcon: const Icon(Icons.lock, color: Colors.grey),
+                          prefixIcon: const Icon(
+                            Icons.lock,
+                            color: Colors.grey,
+                          ),
                           filled: true,
                           fillColor: Color.fromARGB(255, 224, 224, 224),
                           border: OutlineInputBorder(
@@ -127,7 +207,7 @@ class _LoginFormState extends State<LoginForm> {
                           ),
                         ),
                       ),
-      
+
                       SizedBox(height: 15),
                       // ForgetPassword
                       Row(
@@ -139,23 +219,16 @@ class _LoginFormState extends State<LoginForm> {
                           ),
                         ],
                       ),
-      
+
                       SizedBox(height: 10),
-      
+
                       // ElevatedButton
                       SizedBox(
                         width: double.infinity,
                         height: 55,
                         child: ElevatedButton.icon(
                           onPressed: () {
-                            _emailNode.requestFocus();
-                            Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ListViewScreen(),
-                              ),
-                              (route) => false,
-                            );
+                            signIn();
                           },
                           icon: Icon(Icons.login),
                           label: Text(
@@ -175,9 +248,9 @@ class _LoginFormState extends State<LoginForm> {
                           ),
                         ),
                       ),
-      
+
                       SizedBox(height: 25),
-      
+
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [

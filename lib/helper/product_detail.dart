@@ -13,14 +13,18 @@ class _ProductDetailState extends State<ProductDetail> {
   int quantity = 1;
   bool favorite = false;
 
-  final double price = 4.99;
+  // final double price = widget.productDetailModel.price;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-
-      body: SafeArea(
+      // appBar: AppBar(
+      //   title: Text(
+      //     widget.productDetailModel.name,
+      //   )
+      // ),
+      // backgroundColor: Colors.white,
+      body: SizedBox(
         child: Column(
           children: [
             Expanded(
@@ -75,10 +79,13 @@ class _ProductDetailState extends State<ProductDetail> {
 
                           Text(
                             widget.productDetailModel.description,
-                            style: const TextStyle(fontSize: 10, color: Colors.grey),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey,
+                            ),
                           ),
 
-                          const SizedBox(height: 10),   
+                          const SizedBox(height: 10),
 
                           // Quantity + Price
                           Row(
@@ -140,11 +147,9 @@ class _ProductDetailState extends State<ProductDetail> {
                                   ),
                                 ),
                               ),
-
                               const Spacer(),
-
                               Text(
-                                "\$${(price * quantity).toStringAsFixed(2)}",
+                                "\$${(widget.productDetailModel.price * quantity).toStringAsFixed(2)}",
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
@@ -160,21 +165,22 @@ class _ProductDetailState extends State<ProductDetail> {
 
                           // ================= PRODUCT DETAIL =================
                           _buildExpandableItem(
-                            title: "Product Detail",
-                            child: const Padding(
-                              padding: EdgeInsets.only(
+                            title: "Description",
+                            child: Padding(
+                              padding: const EdgeInsets.only(
                                 left: 3,
                                 right: 10,
                                 bottom: 10,
                               ),
-                              child: Text(
-                                "Apples Are Nutritious. Apples May Be Good For Weight "
-                                "Loss. Apples May Be Good For Your Heart. As Part Of A "
-                                "Healthy And Varied Diet.",
-                                style: TextStyle(
-                                  fontSize: 9,
-                                  height: 1.5,
-                                  color: Colors.grey,
+                              child: Container(
+                                alignment: Alignment.topLeft,
+                                child: Text(
+                                  widget.productDetailModel.description,
+                                  style: const TextStyle(
+                                    fontSize: 9,
+                                    height: 1.5,
+                                    color: Colors.grey,
+                                  ),
                                 ),
                               ),
                             ),
@@ -215,7 +221,7 @@ class _ProductDetailState extends State<ProductDetail> {
                             ),
                           ),
 
-                          const Divider(color: Color(0xffeeeeee)),   
+                          const Divider(color: Color(0xffeeeeee)),
 
                           // ================= REVIEW =================
                           _buildInfoRow(
@@ -252,7 +258,7 @@ class _ProductDetailState extends State<ProductDetail> {
 
             // ================= ADD TO BASKET =================
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 5, 12, 12),
+              padding: const EdgeInsets.only(left: 20, right: 20, bottom: 30),
               child: SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -286,7 +292,7 @@ class _ProductDetailState extends State<ProductDetail> {
   // =========================================================
   Widget _buildImageSection() {
     return SizedBox(
-      height: 245,
+      height: 390,
       child: Stack(
         children: [
           // Product image background
@@ -312,14 +318,17 @@ class _ProductDetailState extends State<ProductDetail> {
           Positioned(
             top: 12,
             left: 10,
-            child: GestureDetector(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              child: const Icon(
-                Icons.arrow_back_ios_new,
-                size: 19,
-                color: Colors.black87,
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: const Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 19,
+                  color: Colors.black87,
+                ),
               ),
             ),
           ),
@@ -328,12 +337,15 @@ class _ProductDetailState extends State<ProductDetail> {
           Positioned(
             top: 12,
             right: 12,
-            child: GestureDetector(
-              onTap: () {},
-              child: const Icon(
-                Icons.share_outlined,
-                size: 20,
-                color: Colors.black87,
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: GestureDetector(
+                onTap: () {},
+                child: const Icon(
+                  Icons.share_outlined,
+                  size: 20,
+                  color: Colors.black87,
+                ),
               ),
             ),
           ),
@@ -417,4 +429,3 @@ class _ProductDetailState extends State<ProductDetail> {
     );
   }
 }
- 

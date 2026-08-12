@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:helloflutter/homeworkForm/login_form.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -10,31 +11,38 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   bool _isExpanded = false;
 
-
-
- @override
+  @override
   void initState() {
     super.initState();
     init();
   }
 
-    void init() async{
-      if(!mounted) return;
+  void init() async {
+    if (!mounted) return;
     await Future.delayed(Duration(seconds: 1));
     setState(() {
       _isExpanded = true;
     });
     await Future.delayed(Duration(seconds: 2));
     if (!mounted) return;
+    final SharedPreferences preferences = await SharedPreferences.getInstance();
+    final String? token = preferences.getString("token");
+    if (token != null) {
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => LoginForm()),
+        (route) => false,
+      );
+    } else {
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => LoginForm()),
+        (route) => false,
+      );
+    }
     // Navigator.push(context, MaterialPageRoute(builder: (context) => LoginForm(),));
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (context) => LoginForm()),
-      (route) => false,
-    );
   }
 
   @override
@@ -44,10 +52,8 @@ class _SplashScreenState extends State<SplashScreen> {
         children: [
           Center(
             child: AnimatedScale(
-              duration: Duration(
-                milliseconds: 1000,
-              ),
-              scale: _isExpanded ? 1.5 : 1.0 ,
+              duration: Duration(milliseconds: 1000),
+              scale: _isExpanded ? 1.5 : 1.0,
               child: Image.asset(
                 'assets/images/1.jpg',
                 width: 100,

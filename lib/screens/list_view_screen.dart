@@ -273,6 +273,8 @@ class _ListViewScreenState extends State<ListViewScreen> {
           SizedBox(height: 20),
         ],
       ),
+
+      // floatingActionButton
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
         selectedItemColor: Colors.green,
@@ -315,17 +317,24 @@ class _ListViewScreenState extends State<ListViewScreen> {
                     if (result != null) {
                       showDialog(
                         context: context,
-                        builder: (context) => Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text("Error"),
-                            Lottie.asset(
-                              "assets/lottie/success.json",
-                              height: 100,
-                              width: 100,
+                        builder: (context) => Dialog(
+                          child: Padding(
+                            padding: const EdgeInsets.all(30),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text("Success"),
+                                Lottie.asset(
+                                  "assets/lottie/success.json",
+                                  height: 100,
+                                  width: 100,
+                                  // repeat: false,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(result),
+                              ],
                             ),
-                            Text(result),
-                          ],
+                          ),
                         ),
                       );
                     }
@@ -348,7 +357,42 @@ class _ListViewScreenState extends State<ListViewScreen> {
             .map(
               (pro) => Padding(
                 padding: const EdgeInsets.only(right: 10),
-                child: ProductCard(productModel: pro),
+                child: ProductCard(
+                  productModel: pro,
+                  onPressed: () async {
+                    final result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            ProductDetail(productDetailModel: pro),
+                      ),
+                    );
+                    if (result != null) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => Dialog(
+                          child: Padding(
+                            padding: const EdgeInsets.all(30),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text("Success"),
+                                Lottie.asset(
+                                  "assets/lottie/success.json",
+                                  height: 100,
+                                  width: 100,
+                                  // repeat: false,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(result),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
               ),
             )
             .toList(),
@@ -384,7 +428,42 @@ class _ListViewScreenState extends State<ListViewScreen> {
             .map(
               (pro) => Padding(
                 padding: const EdgeInsets.only(right: 10),
-                child: ProductCard(productModel: pro),
+                child: ProductCard(
+                  productModel: pro,
+                  onPressed: () async {
+                    final result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            ProductDetail(productDetailModel: pro),
+                      ),
+                    );
+                    if (result != null) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => Dialog(
+                          child: Padding(
+                            padding: const EdgeInsets.all(30),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text("Success"),
+                                Lottie.asset(
+                                  "assets/lottie/success.json",
+                                  height: 100,
+                                  width: 100,
+                                  // repeat: false,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(result),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
               ),
             )
             .toList(),
