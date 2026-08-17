@@ -2,6 +2,7 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:helloflutter/input_and_button/button_test.dart';
 import 'package:helloflutter/input_and_button/input_test.dart';
+import 'package:helloflutter/provider/app_provider.dart';
 import 'package:helloflutter/screens/home_screen.dart';
 import 'package:helloflutter/homeworkForm/login_form.dart';
 import "package:helloflutter/input_and_button/check_input.dart";
@@ -10,12 +11,17 @@ import 'package:helloflutter/screens/home_screen2.dart';
 import 'package:helloflutter/screens/list_view_screen.dart';
 import 'package:helloflutter/screens/gesture_detector_view.dart'; 
 import 'package:helloflutter/screens/splash_screen.dart';
+import 'package:provider/provider.dart';
 void main() {
   runApp(
     DevicePreview(
-      // enabled: KDebugMode,
-      // defaultDevice: device.ios.iPhone16ProMax,
-      builder: (context) => const MyApp()
+      builder: (context) {
+        return MultiProvider(
+          providers: providers,
+          child: MyApp(),
+        );
+      }
+
     )
   );
 }
