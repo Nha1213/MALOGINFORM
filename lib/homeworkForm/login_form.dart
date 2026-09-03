@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:helloflutter/models/user.dart';
+import 'package:helloflutter/routes/app_routes.dart';
 import 'package:helloflutter/screens/list_view_screen.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,7 +18,7 @@ class _LoginFormState extends State<LoginForm> {
 
   bool _obscureText = true;
 
-  FocusNode _emailNode = FocusNode();
+  final FocusNode _emailNode = FocusNode();
 
   void togglePassword() {
     setState(() {
@@ -32,11 +33,19 @@ class _LoginFormState extends State<LoginForm> {
 
   void signIn() async {
     final email = "Vathana@gmail.com";
-    final password = "123456";
-    if (_emailController.text == email &&
+    final password = "nha@123456";
+
+    if (_formKey.currentState == null || !_formKey.currentState!.validate()) {
+      return;
+    }
+
+    if (_emailController.text.trim() == email &&
         _passwordController.text == password) {
-      await saveCredential(User(token: "123asdafdasfsafasfdsafsadgdsafafssfaasfas6"));
+      await saveCredential(
+        User(token: "123asdafdasfsafasfdsafsadgdsafafssfaasfas6"),
+      );
       if (!mounted) return;
+
       showDialog(
         context: context,
         builder: (context) => Dialog(
@@ -45,7 +54,7 @@ class _LoginFormState extends State<LoginForm> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text("Login Successfully!"),
+                const Text("Login Successfully!"),
                 Lottie.asset(
                   "assets/lottie/success.json",
                   height: 100,
@@ -53,13 +62,20 @@ class _LoginFormState extends State<LoginForm> {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pushAndRemoveUntil(
+                    // Navigator.pushAndRemoveUntil(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //     builder: (context) => const ListViewScreen(),
+                    //   ),
+                    //   (route) => false,
+                    // );
+                    Navigator.pushNamedAndRemoveUntil(
                       context,
-                      MaterialPageRoute(builder: (context) => ListViewScreen()),
+                      AppRoutes.home,
                       (route) => false,
                     );
                   },
-                  child: Text("Done"),
+                  child: const Text("Done"),
                 ),
               ],
             ),
@@ -75,7 +91,7 @@ class _LoginFormState extends State<LoginForm> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text("Login Failed!"),
+                const Text("Login Failed!"),
                 Lottie.asset(
                   "assets/lottie/error.json",
                   height: 100,
@@ -85,7 +101,7 @@ class _LoginFormState extends State<LoginForm> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: Text("Try Again"),
+                  child: const Text("Try Again"),
                 ),
               ],
             ),
@@ -95,6 +111,7 @@ class _LoginFormState extends State<LoginForm> {
     }
   }
 
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -152,117 +169,158 @@ class _LoginFormState extends State<LoginForm> {
                   ),
                   child: Column(
                     children: [
-                      // TextField Email
-                      TextField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        focusNode: _emailNode,
-                        // autofocus: true,
-                        decoration: InputDecoration(
-                          hintText: "Email",
-                          prefixIcon: const Icon(
-                            Icons.email,
-                            color: Colors.grey,
-                          ),
-                          filled: true,
-                          fillColor: Color.fromARGB(255, 224, 224, 224),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide.none,
-                          ),
-                          suffixIcon: IconButton(
-                            icon: const Icon(Icons.clear),
-                            onPressed: () => _emailController.clear(),
-                            color: Colors.grey,
-                          ),
+                      Form(
+                        key: _formKey,
+
+                        child: Column(
+                          children: [
+                            // TextField Email
+                            TextFormField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              focusNode: _emailNode,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              validator: (value) {
+                                if (value == null ||
+                                    value.replaceAll(" ", "").isEmpty) {
+                                  return "Please enter your email";
+                                }
+                                final emailRegex = RegExp(
+                                  r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$",
+                                );
+                                if (!emailRegex.hasMatch(value.trim())) {
+                                  return "Please enter a valid email";
+                                }
+                                return null;
+                              },
+                              // autofocus: true,
+                              decoration: InputDecoration(
+                                hintText: "Email",
+                                prefixIcon: const Icon(
+                                  Icons.email,
+                                  color: Colors.grey,
+                                ),
+                                filled: true,
+                                fillColor: Color.fromARGB(255, 224, 224, 224),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(15),
+                                  borderSide: BorderSide.none,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: const Icon(Icons.clear),
+                                  onPressed: () => _emailController.clear(),
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ),
+                        
+                            SizedBox(height: 20),
+                            // TextField Password
+                            TextFormField(
+                              controller: _passwordController,
+                              obscureText: _obscureText,
+                              keyboardType: TextInputType.visiblePassword,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              validator: (value) {
+                                if (value == null ||
+                                    value.replaceAll(" ", "").isEmpty) {
+                                  return "Please enter your password";
+                                }
+                                final passwordRegex = RegExp(
+                                  r"^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$",
+                                );
+                                if (!passwordRegex.hasMatch(value)) {
+                                  return "Please enter a valid password";
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                hintText: "Password",
+                                prefixIcon: const Icon(
+                                  Icons.lock,
+                                  color: Colors.grey,
+                                ),
+                                filled: true,
+                                fillColor: Color.fromARGB(255, 224, 224, 224),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(15),
+                                  borderSide: BorderSide.none,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscureText
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                    color: Colors.grey,
+                                  ),
+                                  onPressed: () => {togglePassword()},
+                                ),
+                              ),
+                            ),
+                        
+                            SizedBox(height: 15),
+                            // ForgetPassword
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                TextButton(
+                                  onPressed: () {},
+                                  child: const Text("Forgot Password?"),
+                                ),
+                              ],
+                            ),
+                        
+                            SizedBox(height: 10),
+                        
+                            // ElevatedButton
+                            SizedBox(
+                              width: double.infinity,
+                              height: 55,
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  if (_formKey.currentState != null &&
+                                      _formKey.currentState!.validate()) {
+                                    signIn();
+                                  }
+                                },
+                                icon: Icon(Icons.login),
+                                label: Text(
+                                  "LOGIN",
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.blue,
+                                  foregroundColor: Colors.white,
+                                  elevation: 8,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(15),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        
+                            SizedBox(height: 25),
+                        
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text("Don't have an account?"),
+                                TextButton(
+                                  onPressed: () {},
+                                  child: Text(
+                                    "Sign Up",
+                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                      ),
-
-                      SizedBox(height: 20),
-                      // TextField Password
-                      TextField(
-                        controller: _passwordController,
-                        obscureText: _obscureText,
-                        keyboardType: TextInputType.visiblePassword,
-                        decoration: InputDecoration(
-                          hintText: "Password",
-                          prefixIcon: const Icon(
-                            Icons.lock,
-                            color: Colors.grey,
-                          ),
-                          filled: true,
-                          fillColor: Color.fromARGB(255, 224, 224, 224),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide.none,
-                          ),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureText
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                              color: Colors.grey,
-                            ),
-                            onPressed: () => {togglePassword()},
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: 15),
-                      // ForgetPassword
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          TextButton(
-                            onPressed: () {},
-                            child: const Text("Forgot Password?"),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: 10),
-
-                      // ElevatedButton
-                      SizedBox(
-                        width: double.infinity,
-                        height: 55,
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            signIn();
-                          },
-                          icon: Icon(Icons.login),
-                          label: Text(
-                            "LOGIN",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            foregroundColor: Colors.white,
-                            elevation: 8,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: 25),
-
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text("Don't have an account?"),
-                          TextButton(
-                            onPressed: () {},
-                            child: Text(
-                              "Sign Up",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ],
                       ),
                     ],
                   ),

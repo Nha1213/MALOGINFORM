@@ -1,5 +1,6 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
+import 'package:helloflutter/helper/product_detail.dart';
 import 'package:helloflutter/input_and_button/button_test.dart';
 import 'package:helloflutter/input_and_button/input_test.dart';
 import 'package:helloflutter/provider/app_provider.dart';
@@ -12,6 +13,8 @@ import 'package:helloflutter/screens/list_view_screen.dart';
 import 'package:helloflutter/screens/gesture_detector_view.dart'; 
 import 'package:helloflutter/screens/splash_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:helloflutter/helper/product_detail.dart';
+import "package:helloflutter/routes/app_routes.dart";
 void main() {
   runApp(
     DevicePreview(
@@ -33,7 +36,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // TODO: implement build
     return MaterialApp(
-      home: SplashScreen(),
+      // home: SplashScreen(),
+      initialRoute: AppRoutes.root,
+      routes: {
+        AppRoutes.root: (context) => SplashScreen(),
+        AppRoutes.login: (context) => LoginForm(),
+        AppRoutes.home: (context) => ListViewScreen(),
+        // "/product-detail": (context) => ProductDetail(productDetailModel: ,),
+      },
 
       theme: ThemeData(
         fontFamily: 'Poppins',

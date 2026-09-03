@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:helloflutter/homeworkForm/login_form.dart';
+import 'package:helloflutter/routes/app_routes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -30,15 +31,17 @@ class _SplashScreenState extends State<SplashScreen> {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
     final String? token = preferences.getString("token");
     if (token != null) {
-      Navigator.pushAndRemoveUntil(
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => LoginForm()),
+        // MaterialPageRoute(builder: (context) => LoginForm()),
+        AppRoutes.home,
         (route) => false,
       );
     } else {
-      Navigator.pushAndRemoveUntil(
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => LoginForm()),
+        // MaterialPageRoute(builder: (context) => LoginForm()),
+        AppRoutes.login,
         (route) => false,
       );
     }
